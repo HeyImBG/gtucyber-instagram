@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350" font-family="DejaVu Sans, sans-serif">
+  <title>Etkinlik özeti · Yerleşim taslağı</title>
+  <rect x="0" y="0" width="1080" height="1350" fill="#fafafa"/>
+  <text id="event" x="68" y="122" font-size="60" font-weight="700" fill="#202126">[Etkinlik adı]</text>
+  <text id="page" x="830" y="116" font-size="38" font-weight="400" fill="#202126">01 / …</text>
+  <g id="photo" transform="translate(0 194)"><rect x="0" y="0" width="1080" height="1156" fill="#e1e3e6"/>
+  <circle cx="799.2" cy="323.68" r="91.80000000000001" fill="#fff"/><path d="M0 867 L334.8 427.71999999999997 L702 901.6800000000001 L1080 589.5600000000001 V1156 H0 Z" fill="#c6c9ce"/><path d="M0 1040.4 L237.6 843.88 L475.2 982.6 L788.4 670.4799999999999 L1080 924.8000000000001 V1156 H0Z" fill="#afb4bb"/>
+  </g>
+</svg>

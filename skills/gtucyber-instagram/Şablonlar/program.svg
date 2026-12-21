@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350" font-family="DejaVu Sans, sans-serif">
+  <title>Program · Yerleşim taslağı</title>
+  <rect x="0" y="0" width="1080" height="1350" fill="#fafafa"/>
+  <text id="event" x="68" y="107" font-size="40" font-weight="400" fill="#202126">[Etkinlik adı]</text>
+  <text id="title" x="62" y="238" font-size="93" font-weight="700" fill="#202126">[Gün ve tarih]</text>
+  <text id="venue" x="68" y="326" font-size="50" font-weight="400" fill="#202126">[Salon]</text>
+  <rect x="68" y="408" width="944" height="3" fill="#c7c9cd"/>
+  <text id="time-0" x="68" y="499" font-size="42" font-weight="700" fill="#202126">[Saat]</text>
+  <text id="session-0" x="310" y="499" font-size="50" font-weight="700" fill="#202126">[Oturum başlığı]</text>
+  <text id="speaker-0" x="310" y="567" font-size="38" font-weight="400" fill="#202126">[Konuşmacı]</text>
+  <rect x="68" y="626" width="944" height="3" fill="#c7c9cd"/>
+  <text id="time-1" x="68" y="717" font-size="42" font-weight="700" fill="#202126">[Saat]</text>
+  <text id="session-1" x="310" y="717" font-size="50" font-weight="700" fill="#202126">[Oturum başlığı]</text>
+  <text id="speaker-1" x="310" y="785" font-size="38" font-weight="400" fill="#202126">[Konuşmacı]</text>
+  <rect x="68" y="844" width="944" height="3" fill="#c7c9cd"/>
+  <text id="time-2" x="68" y="935" font-size="42" font-weight="700" fill="#202126">[Saat]</text>
+  <text id="session-2" x="310" y="935" font-size="50" font-weight="700" fill="#202126">[Oturum başlığı]</text>
+  <text id="speaker-2" x="310" y="1003" font-size="38" font-weight="400" fill="#202126">[Konuşmacı]</text>
+  <rect x="68" y="1062" width="944" height="3" fill="#c7c9cd"/>
+  <text id="time-3" x="68" y="1153" font-size="42" font-weight="700" fill="#202126">[Saat]</text>
+  <text id="session-3" x="310" y="1153" font-size="50" font-weight="700" fill="#202126">[Oturum başlığı]</text>
+  <text id="speaker-3" x="310" y="1221" font-size="38" font-weight="400" fill="#202126">[Konuşmacı]</text>
+  <rect x="68" y="1280" width="944" height="3" fill="#c7c9cd"/>
+</svg>

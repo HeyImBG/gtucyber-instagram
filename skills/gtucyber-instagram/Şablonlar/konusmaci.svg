@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350" font-family="DejaVu Sans, sans-serif">
+  <title>Konuşmacı · Yerleşim taslağı</title>
+  <rect x="0" y="0" width="1080" height="1350" fill="#fafafa"/>
+  <g id="photo" transform="translate(68 64)"><rect x="0" y="0" width="944" height="700" fill="#e1e3e6"/>
+  <circle cx="472" cy="266" r="147" fill="#b5b9c0"/><path d="M141.6 700 Q188.8 441 472 441 T802.4 700Z" fill="#b5b9c0"/>
+  </g>
+  <text id="speaker" x="62" y="904" font-size="87" font-weight="700" fill="#202126">[Ad Soyad]</text>
+  <text id="role" x="68" y="989" font-size="46" font-weight="400" fill="#202126">[Görev ve kurum]</text>
+  <rect x="68" y="1058" width="944" height="3" fill="#c7c9cd"/>
+  <text id="session" x="68" y="1168" font-size="61" font-weight="700" fill="#202126">[Konuşma başlığı]</text>
+  <text id="date" x="68" y="1260" font-size="40" font-weight="400" fill="#202126">[Etkinlik ve saat]</text>
+</svg>

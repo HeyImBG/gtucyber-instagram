@@ -1,0 +1,4 @@
+interface:
+  display_name: "GTÜ Cyber Instagram"
+  short_description: "Fotoğraf düzenle ve Instagram gönderisi hazırla"
+  default_prompt: "$gtucyber-instagram ile bu fotoğrafları uygun şablona göre Instagram gönderisine dönüştür."

@@ -1,0 +1,22 @@
+# Yerel çalışmalar, fotoğraflar, dışa aktarımlar
+/work/
+/input/
+/output/
+*.jpg
+*.jpeg
+*.png
+*.heic
+*.heif
+*.webp
+*.tif
+*.tiff
+*.dng
+*.raw
+*.avif
+*.mp4
+*.mov
+*.psd
+*.zip
+.DS_Store
+__pycache__/
+.venv/

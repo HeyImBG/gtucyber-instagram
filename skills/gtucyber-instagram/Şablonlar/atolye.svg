@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350" font-family="DejaVu Sans, sans-serif">
+  <title>Atölye · Yerleşim taslağı</title>
+  <rect x="0" y="0" width="1080" height="1350" fill="#fafafa"/>
+  <text id="title" x="62" y="154" font-size="88" font-weight="700" fill="#202126">[Atölye adı]</text>
+  <text id="level" x="68" y="242" font-size="42" font-weight="400" fill="#202126">[Hedef kitle ve düzey]</text>
+  <g id="photo" transform="translate(68 310)"><rect x="0" y="0" width="944" height="590" fill="#e1e3e6"/>
+  <circle cx="698.56" cy="165.20000000000002" r="50.150000000000006" fill="#fff"/><path d="M0 442.5 L292.64 218.3 L613.6 460.2 L944 300.9 V590 H0 Z" fill="#c6c9ce"/><path d="M0 531 L207.68 430.7 L415.36 501.5 L689.12 342.2 L944 472 V590 H0Z" fill="#afb4bb"/>
+  </g>
+  <text id="date" x="68" y="1024" font-size="56" font-weight="700" fill="#202126">[Tarih ve saat]</text>
+  <text id="venue" x="68" y="1102" font-size="43" font-weight="400" fill="#202126">[Yer]</text>
+  <rect x="68" y="1164" width="944" height="3" fill="#c7c9cd"/>
+  <text id="requirements" x="68" y="1260" font-size="43" font-weight="700" fill="#202126">[Katılım şartı / malzeme]</text>
+</svg>

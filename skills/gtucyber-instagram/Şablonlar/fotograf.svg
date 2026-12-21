@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350" font-family="DejaVu Sans, sans-serif">
+  <title>Fotoğraflı gönderi · Yerleşim taslağı</title>
+  <rect x="0" y="0" width="1080" height="1350" fill="#fafafa"/>
+  <g id="photo" transform="translate(0 0)"><rect x="0" y="0" width="1080" height="1120" fill="#e1e3e6"/>
+  <circle cx="799.2" cy="313.6" r="91.80000000000001" fill="#fff"/><path d="M0 840 L334.8 414.4 L702 873.6 L1080 571.2 V1120 H0 Z" fill="#c6c9ce"/><path d="M0 1008 L237.6 817.6 L475.2 952 L788.4 649.5999999999999 L1080 896 V1120 H0Z" fill="#afb4bb"/>
+  </g>
+  <text id="title" x="68" y="1256" font-size="70" font-weight="700" fill="#202126">[Kısa başlık]</text>
+</svg>

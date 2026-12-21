@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350" font-family="DejaVu Sans, sans-serif">
+  <title>Zirve · Yerleşim taslağı</title>
+  <rect x="0" y="0" width="1080" height="1350" fill="#fafafa"/>
+  <text id="topic" x="68" y="106" font-size="38" font-weight="400" fill="#202126">[Ana tema]</text>
+  <text id="title" x="60" y="249" font-size="110" font-weight="700" fill="#202126">[Zirve adı]</text>
+  <g id="photo" transform="translate(0 330)"><rect x="0" y="0" width="1080" height="624" fill="#e1e3e6"/>
+  <circle cx="799.2" cy="174.72000000000003" r="53.040000000000006" fill="#fff"/><path d="M0 468 L334.8 230.88 L702 486.72 L1080 318.24 V624 H0 Z" fill="#c6c9ce"/><path d="M0 561.6 L237.6 455.52 L475.2 530.4 L788.4 361.91999999999996 L1080 499.20000000000005 V624 H0Z" fill="#afb4bb"/>
+  </g>
+  <text id="date" x="68" y="1064" font-size="55" font-weight="700" fill="#202126">[Tarih ve saat]</text>
+  <text id="venue" x="68" y="1135" font-size="42" font-weight="400" fill="#202126">[Yer ve salon]</text>
+  <rect x="68" y="1186" width="944" height="3" fill="#c7c9cd"/>
+  <text id="cta" x="68" y="1280" font-size="48" font-weight="700" fill="#202126">[Kayıt adımı]  →</text>
+</svg>
