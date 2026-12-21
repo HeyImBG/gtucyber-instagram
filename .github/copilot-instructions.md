@@ -1,1 +1,1 @@
-GTÜ Cyber Instagram gönderileri için depo kökündeki AGENTS.md ve skills/gtucyber-instagram/SKILL.md dosyalarını oku ve uygula.
+GTÜ Cyber Instagram gönderileri için depo kökündeki AJAN.md talimatlarını aynı sohbet içinde uygula.

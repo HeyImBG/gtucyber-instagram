@@ -1,17 +1,23 @@
 # GTÜ Cyber · Instagram
 
-Bir etkinlik fotoğrafını, duyuruyu veya zirve programını Instagram gönderisine dönüştürmek için ortak ajan talimatları.
+Fotoğrafları ekle, ne istediğini yaz ve aynı sohbette düzenlemeleri iste. Tek talimat dosyası marka rehberini ve altı şablonu içerir.
 
-**[Tek dosyayı indir](https://raw.githubusercontent.com/HeyImBG/gtucyber-instagram/main/AJAN.md) · [Şablonlar](skills/gtucyber-instagram/Şablonlar/) · [Marka kimliği](skills/gtucyber-instagram/references/brand.md) · [Ajan talimatları](skills/gtucyber-instagram/SKILL.md)**
+**[AJAN.md dosyasını aç](https://raw.githubusercontent.com/HeyImBG/gtucyber-instagram/main/AJAN.md) · [Şablonlar](skills/gtucyber-instagram/Şablonlar/) · [Marka kimliği](skills/gtucyber-instagram/references/brand.md)**
 
-## İlk gönderini hazırla
+## Tek sohbette başla
 
-1. [AJAN.md](AJAN.md) dosyasını indir veya içeriğini kopyala. Kullandığın yapay zekâya talimatlarla birlikte paylaşma iznin olan fotoğrafları ver.
-2. Ne istediğini yaz. Örneğin aşağıdaki isteği kullanabilirsin.
+Fotoğraflarını ekle. Şu mesajı kopyalayıp etkinliğine göre değiştir.
 
-   > AJAN.md talimatlarını uygula. Bu beş fotoğraftan atölyemizi anlatan üç karelik bir etkinlik özeti hazırla. Grup fotoğrafı sonda olsun. Görselleri, açıklamayı ve her karenin alternatif metnini ver.
+```text
+https://raw.githubusercontent.com/HeyImBG/gtucyber-instagram/main/AJAN.md
+Bu talimatları uygula. Ekteki fotoğraflardan atölyemiz için üç karelik
+bir etkinlik özeti hazırla. Grup fotoğrafı sonda olsun. Görselleri,
+açıklamayı ve alternatif metinleri bu sohbette ver.
+```
 
-3. Dosyaları telefonda kontrol et. Ajan Instagram'da paylaşım yapmaz. Görsel düzenleyemeyen bir ajan, kare kare uygulama planı verir.
+Ajan bağlantıyı açamıyorsa [AJAN.md](AJAN.md) dosyasını aynı sohbete ekle veya metni yapıştır. Depoyu zaten açtıysan doğrudan isteğini yazabilirsin. Ajan elindeki araçları kendisi belirler.
+
+Düzeltme için aynı sohbette “İlk iki fotoğrafın yerini değiştir, açıklamayı kısalt” yazman yeterli. Ajan görsel düzenleyemiyorsa her kare için uygulama planı verir. Son kontrol ve Instagram'da paylaşım sende.
 
 Marka rehberi **TASLAK** durumundayken de fotoğraf düzenlenebilir. Bu dönemde ajan doğal renklerle çalışır ve teslimi taslak olarak işaretler. Şablonların gri tonları yalnızca yerleşimi gösterir.
 
@@ -31,7 +37,7 @@ Başlığa tıklayıp ilgili bilgi formunu kullan. Görsele tıklayıp düzenlen
 
 ```mermaid
 flowchart TD
-    A["Üye · Fotoğraflar ve etkinlik bilgileri"] --> B["AJAN.md veya SKILL.md"]
+    A["Tek sohbet · Fotoğraflar ve etkinlik bilgileri"] --> B["AJAN.md · Ortak talimatlar"]
     B --> C["Şablonu seç ve marka rehberini oku"]
     C --> D{"Görsel düzenleme aracı var mı?"}
     D -->|Hayır| P["Karelere göre uygulama planı ve metinler"]
@@ -43,22 +49,16 @@ flowchart TD
     H --> I{"Marka, izin, içerik ve dosya kontrolleri geçti mi?"}
     I -->|Hayır| J["TASLAK · Eksikleri bildir"]
     I -->|Evet| K["PAYLAŞIMA HAZIR · Üyeye teslim"]
+    J -->|Eksikler tamamlandı| C
+    K -->|Aynı sohbette düzeltme| C
 ```
-
-## Depoyu bir ajanla kullan
-
-[ZIP olarak indir](https://github.com/HeyImBG/gtucyber-instagram/archive/refs/heads/main.zip) veya depoyu klonla. Fotoğrafları yerel `work/etkinlik/input/` klasörüne koy. Ajanına şu mesajı ver.
-
-> AGENTS.md dosyasını oku. work/etkinlik/input/ içindeki fotoğraflarla gönderiyi hazırla. Çıktıları work/etkinlik/output/ altında yeni bir sürüme kaydet.
-
-Beceri klasörlerini destekleyen araçlarda [gtucyber-instagram](skills/gtucyber-instagram/) klasörünü bütün olarak kullan. Otomatik algılama yoksa [SKILL.md](skills/gtucyber-instagram/SKILL.md) dosyasını açıkça göster. Tek dosyalık sohbet sürümünde gerekli logo ve yazı tiplerini ayrıca ver.
 
 ## Marka ve şablon bakımı
 
 1. [brand.md](skills/gtucyber-instagram/references/brand.md) içinde kulübün kararlarını yaz. Kullanılmayan öğelere `KAPALI` yaz. Herkese dağıtma hakkınız olan dosyaları beceri altında `assets/` klasörüne koy. Diğer dosyaları yerel olarak sağla.
 2. Ekip onayından sonra revizyon, onaylayan rol ve tarihi gir. Durum satırını `Durum: ONAYLI` yap. Yeni kararlar beklerken tekrar `TASLAK` kullan.
-3. Yeni şablon için aynı adlı bir Markdown ve SVG çifti ekle. Seçim tablosunu ve galeriyi güncelle. SVG içindeki `photo` grubunu ve adlandırılmış metinleri bir kopyada değiştir.
-4. Her güncellemede depo kökünde `python3 scripts/bundle.py` çalıştır ve yenilenen `AJAN.md` dosyasını da kaydet. Sohbet kullanıcıları güncel kopyayı indirmeli.
+3. Yeni şablon için aynı adlı bir Markdown ve SVG çifti ekle. [SKILL.md](skills/gtucyber-instagram/SKILL.md) başındaki seçim tablosunu ve galeriyi güncelle. SVG içindeki `photo` grubunu ve adlandırılmış metinleri bir kopyada değiştir.
+4. Depo kökünde `python3 scripts/bundle.py` çalıştır ve iki dosyayı birlikte kaydet. `SKILL.md` beceri araçlarının tanıdığı dosya adıdır. `AJAN.md` ile içeriği birebir aynıdır. Eşleşmeyi `python3 scripts/bundle.py --check` ile doğrula.
 
 ## İsteğe bağlı yerel denetim
 

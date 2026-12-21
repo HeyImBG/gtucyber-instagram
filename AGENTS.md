@@ -1,3 +1,3 @@
-GTÜ Cyber Instagram gönderisi hazırlarken önce [SKILL.md](skills/gtucyber-instagram/SKILL.md) dosyasını oku. Oradaki yollar beceri klasörüne göredir. Fotoğraflar ve teslimler yalnızca yerel `work/` klasöründe kalır. Paylaşım yapma.
+GTÜ Cyber Instagram gönderileri için [AJAN.md](AJAN.md) talimatlarını uygula. İsteği, ekleri, düzeltmeleri ve teslimi tek sohbette yönet. Aynı talimatlar SKILL.md olarak yüklüyse tekrar okuma. Fotoğrafları ve çıktıları Git'e ekleme.
 
-Beceri bakımı sırasında marka ve şablon değişikliklerini kaynak dosyalara uygula. `AJAN.md` dosyasını elle düzenleme. `python3 scripts/bundle.py` ile yenile.
+Bakım sırasında SKILL.md içinde yalnızca otomatik bölümden önceki talimatları düzenle. Marka ve şablonlar için kaynak dosyaları güncelle. `python3 scripts/bundle.py` ile ortak belgeyi yenile. AJAN.md otomatik üretilir.
