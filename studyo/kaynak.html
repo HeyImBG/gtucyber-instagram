@@ -111,7 +111,7 @@ const $=id=>document.getElementById(id),W=1080,H=1350,K=80,SAG=W-K;
    Renk: zemin + ana sabit; üçüncü renk ana rengin tonuna (264°) göre çemberden türetilir. */
 const UST=248;                // başlıkların ortak üst çizgisi
 const ZEMIN='#101216',ANA='#C8CED9',METIN='#FCFCFD',GOVDE='#C9CDD6',CIZGI='rgba(200,206,217,.30)',ANA_TON=264;
-/* isik: arka plan ışığı. Limon'da ışık nötr mavi kalır, yoksa zemin yeşile kayar. */
+/* Işık yalnız sağ üst köşede, küçük. isik: Limon'da nötr mavi kalır, yoksa köşe yeşile kayar. */
 const RENKLER=[{ad:'Limon',u:'#E1F47D',v:'#E1F47D',isik:'74,100,168'},{ad:'Morfo',u:'#5CC8FF',v:'#3D6BFF'},{ad:'Zümrüt',u:'#5CF2B0',v:'#0FB98A'},{ad:'Kor',u:'#FFB03D',v:'#FF5A36'},{ad:'Menekşe',u:'#C49BFF',v:'#7B4DFF'}];
 const TON0=324;               // sürgü 324° → 204°: ana renge 60°'den yakın tonlar kapalı
 const TUR={
@@ -164,7 +164,7 @@ const rgb=h=>{const n=parseInt(h.slice(1),16);return[n>>16,n>>8&255,n&255].join(
 const notr=()=>RENKLER.find(r=>r.u===d.u&&r.v===d.v)?.isik;
 function zemin(c,u){c.fillStyle='#0C0D11';c.fillRect(0,0,W,H);
  const isik=(x,y,rx,ry,renk,a)=>{c.save();c.translate(x,y);c.scale(rx,ry);const g=c.createRadialGradient(0,0,0,0,0,1);for(let i=0;i<=8;i++){const t=i/8;g.addColorStop(t,`rgba(${renk},${a*(1-t)**2*(1+2*t)})`)}c.fillStyle=g;c.fillRect(-1,-1,2,2);c.restore()};
- const n=notr();if(n)isik(1040,140,900,820,n,.13);else{isik(1040,60,900,820,rgb(d.v),.20);isik(20,1350,760,520,rgb(d.v),.17)}return isik}
+ isik(W,0,430,360,notr()||rgb(d.v),.20);return isik}
 function ust(c,u){c.drawImage(logo,K-13,70,126,126);
  const t=d.etiket.trim();if(!t)return;const s=36,g=Math.min(eni(t,600,s),520),x=SAG-g;satir(c,t,x,146,600,s,u);kutu(x-60,101,g+60,64,'etiket');
  c.save();c.translate(x-52,114);c.scale(39/24,39/24);c.strokeStyle=u;c.lineWidth=2.4;c.lineCap=c.lineJoin='round';for(const p of TUR[d.tur].ikon)c.stroke(new Path2D(p));c.restore()}
@@ -220,7 +220,8 @@ kisiler(c,u,isik){
  const n=d.kisiler.length,tek=n===1,t=sigdir(d.s3,600,SAG-K,[92,72,56],1),y=(tek?286:UST)+t.s*.72,g=eni(t.l[0],600,t.s),x=tek?(W-g)/2:K-t.s*.03;let ok=t.ok;
  satir(c,t.l[0],x,y,600,t.s,gumus(c,x,y-t.s*.7,g,t.s));kutu(K,y-t.s,SAG-K,t.s*1.3,'s3');
  d.kisiler.forEach((k,i)=>{const bw=tek?660:440,bh=tek?640:600,bx=tek?(W-bw)/2:K+i*480,by=tek?410:470,cx=bx+bw/2;
-  const r=resimler[k.foto],cut=!r||r.saydam;if(cut)isik(cx,by+bh*.45,bw*.62,bh*.62,notr()||rgb(d.v),.30);
+  const r=resimler[k.foto],cut=!r||r.saydam;if(cut)isik(cx,by+bh*.34,bw*.5,bh*.5,'128,134,148',.17);   // renksiz ve çok hafif: koyu saç zeminde kaybolmasın
+  
   const f=document.createElement('canvas');f.width=bw;f.height=bh;const q=f.getContext('2d');
   if(r){const[sx,sy,sw,sh]=r.kutu,o=(cut?Math.min(bw/sw,bh/sh):Math.max(bw/sw,bh/sh))*k.z,w=sw*o,h=sh*o;q.imageSmoothingQuality='high';q.drawImage(r.im,sx,sy,sw,sh,(bw-w)/2+k.x,(cut?bh-h:(bh-h)/2)+k.y,w,h)}
   else{q.fillStyle='#2a2f3a';q.beginPath();q.arc(bw/2,bh*.36,bw*.17,0,7);q.fill();q.beginPath();q.ellipse(bw/2,bh*1.02,bw*.4,bh*.38,0,0,7);q.fill()}
