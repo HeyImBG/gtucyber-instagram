@@ -27,6 +27,7 @@ h2{font-size:15px;font-weight:600;margin:0;letter-spacing:-.01em}
 .sec button,.sade{background:var(--alan);border:1px solid var(--line);border-radius:10px;min-height:40px;padding:0 13px}
 .sec button[aria-pressed=true]{background:var(--ink);color:#101216;border-color:var(--ink);font-weight:500}
 .sade{font-size:14px;color:var(--ana)}
+.dolu{background:var(--ink);color:#101216;border-color:var(--ink);font-weight:600;min-height:44px}.dolu:disabled{opacity:.75}
 .sade:hover,.sec button:hover{border-color:var(--mute)}
 #oran{display:flex;height:52px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
 #oran div{padding:7px 9px;font-size:12px;line-height:1.25;white-space:nowrap}
@@ -258,10 +259,13 @@ function formKur(){const s=$('alanlar'),yap=()=>{formKur();degis()};s.replaceChi
   L.forEach((r,i)=>s.append(el('div','kart',alan(aktif+'-'+i,'Satır '+(i+1),r[0],v=>r[0]=v),alan(aktif+'-a'+i,'Açıklama',r[1],v=>r[1]=v),el('div','arac',...(i?[dugme('Yukarı taşı',()=>{L.splice(i-1,0,...L.splice(i,1));yap()})]:[]),...(L.length>1?[dugme('Sil',()=>{L.splice(i,1);yap()},'Satır '+(i+1)+' sil')]:[])))));
   if(L.length<6)s.append(dugme('Satır ekle',()=>{L.push(['Yeni satır','Kısa açıklama']);yap()}))}
  if(aktif==='kisiler'){s.append(A('s3','Başlık'));d.kisiler.forEach((k,i)=>{const kart=el('div','kart',el('div','arac',Object.assign(dugme(k.foto?'Fotoğrafı değiştir':'Fotoğraf ekle',()=>{hedef=i;$('dosya').click()}),{id:'f-foto-'+i}),...(k.foto?[dugme('Fotoğrafı kaldır',()=>{k.foto='';yap()})]:[]),...(d.kisiler.length>1?[dugme('Kişiyi sil',()=>{d.kisiler.splice(i,1);baslik3();barKur();yap()})]:[])));
-  if(k.foto){const z=el('input','ince');z.type='range';z.min=.6;z.max=2.4;z.step=.01;z.value=k.z;z.id='f-z-'+i;z.oninput=()=>{k.z=+z.value;degis()};kart.append(el('label','','Yakınlık',z),el('p','not','Konumu için önizlemede fotoğrafı sürükle.'))}
+  if(k.foto){const r=resimler[k.foto];if(is?.k===k||(r&&!r.saydam)){const b=dugme(is?.k===k?is.metin:'Arka planı sil',()=>arkaSil(k));b.id='f-arka-'+i;b.classList.add('dolu');b.disabled=!!is;kart.append(b);if(is?.k!==k)kart.append(el('p','not','Fotoğraf cihazından çıkmaz. İlk kullanımda yaklaşık 28 MB iner.'))}
+   else if(onceki[k.foto])kart.append(dugme('Arka planı geri getir',()=>{Object.assign(k,{foto:onceki[k.foto],z:1,x:0,y:0});yap()}));
+   if(hata?.k===k)kart.append(Object.assign(el('p','not',hata.metin),{role:'alert'}));
+   const z=el('input','ince');z.type='range';z.min=.6;z.max=2.4;z.step=.01;z.value=k.z;z.id='f-z-'+i;z.oninput=()=>{k.z=+z.value;degis()};kart.append(el('label','','Yakınlık',z),el('p','not','Konumu için önizlemede fotoğrafı sürükle.'))}
   kart.append(alan('ad-'+i,'Ad soyad',k.ad,v=>k.ad=v),alan('kalt-'+i,'Alt satır',k.alt,v=>k.alt=v));s.append(kart)});
   if(d.kisiler.length<2)s.append(dugme('İkinci kişiyi ekle',()=>{d.kisiler.push({ad:'Ad Soyad',alt:d.kisiler[0].alt,foto:'',z:1,x:0,y:0});baslik3();barKur();yap()}));
-  s.append(el('p','not','En iyi sonuç arka plansız PNG ile. Mac: Finder’da fotoğrafa sağ tıkla, Hızlı İşlemler, Arka Planı Sil. iPhone: Fotoğraflar’da kişiye basılı tut, Paylaş. Fotoğraf cihazından çıkmaz.'))}
+  s.append(el('p','not','Fotoğrafı ekle, sonra “Arka planı sil”e bas. Yüzün ve omuzların net göründüğü, tek kişilik fotoğraf en iyi sonucu verir.'))}
 }
 const kisiAd=()=>TUR[d.tur][d.kisiler.length>1?'s3c':'s3'];
 const baslik3=()=>{const v=Object.values(TUR).flatMap(t=>[t.s3,t.s3c]);if(v.includes(d.s3))d.s3=TUR[d.tur][d.kisiler.length>1?'s3c':'s3']};
@@ -285,6 +289,23 @@ async function fotoHazirla(url){if(!url||resimler[url])return;const im=await yuk
 async function fotoAl(f,i){try{const u=URL.createObjectURL(f),im=await yukle(u),o=Math.min(1,1400/Math.max(im.naturalWidth,im.naturalHeight)),k=document.createElement('canvas');k.width=Math.round(im.naturalWidth*o);k.height=Math.round(im.naturalHeight*o);const c=k.getContext('2d');c.imageSmoothingQuality='high';c.drawImage(im,0,0,k.width,k.height);URL.revokeObjectURL(u);
   const v=k.toDataURL(/jpe?g/.test(f.type)?'image/jpeg':'image/png',.93);await fotoHazirla(v);Object.assign(d.kisiler[i],{foto:v,z:1,x:0,y:0});aktif='kisiler';yan=false;hepsiniKur();sakla()}
  catch{$('uyari').hidden=false;$('uyari').textContent='Bu fotoğraf açılamadı. JPG veya PNG dene.'}}
+/* Arka plan silme: arkaplan/isci.js içindeki model tarayıcıda çalışır. */
+let isci=null,is=null,hata=null,yavas=0;const onceki={};
+const ELLE='Arka plan burada silinemedi. Mac: Finder’da fotoğrafa sağ tıkla, Hızlı İşlemler, Arka Planı Sil. iPhone: Fotoğraflar’da kişiye basılı tut, Paylaş. Çıkan PNG’yi buraya ekle.';
+const isYaz=m=>{if(!is)return;is.metin=m;const i=d.kisiler.indexOf(is.k),b=i>=0&&$('f-arka-'+i);if(b)b.textContent=m};
+const isciSor=veri=>new Promise((ok,no)=>{try{isci??=new Worker('arkaplan/isci.js',{type:'module'})}catch(e){return no(e)}
+ isci.onerror=e=>{e.preventDefault?.();isci?.terminate();isci=null;no(Error('isci'))};
+ isci.onmessage=({data:m})=>{if('yuzde'in m)isYaz(m.yuzde<100?`Hazırlanıyor %${m.yuzde}`:'Arka plan siliniyor');else if(m.hata){isci?.terminate();isci=null;no(Error(m.hata))}else ok(m)};
+ isci.postMessage(veri,[veri.rgba.buffer])});
+async function arkaSil(k){if(is)return;const foto=k.foto,im=resimler[foto].im;is={k,metin:'Hazırlanıyor'};hata=null;const ciz1=()=>{if(aktif==='kisiler')formKur()};ciz1();
+ try{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const q=c.getContext('2d',{willReadFrequently:true});q.drawImage(im,0,0);
+  yavas=setTimeout(()=>isYaz('Siliniyor, bir dakika sürebilir'),12000);
+  const s=await isciSor({rgba:q.getImageData(0,0,c.width,c.height).data,w:c.width,h:c.height});
+  if(s.bos)hata={k,metin:'Fotoğrafta kişi bulunamadı. Kişinin daha yakın göründüğü bir fotoğraf dene.'};
+  else if(k.foto===foto){c.width=s.w;c.height=s.h;c.getContext('2d').putImageData(new ImageData(s.rgba,s.w,s.h),0,0);const o=Math.min(1,1100/Math.max(s.w,s.h)),e=document.createElement('canvas');e.width=Math.round(s.w*o);e.height=Math.round(s.h*o);const g=e.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(c,0,0,e.width,e.height);
+   const v=e.toDataURL('image/png');await fotoHazirla(v);resimler[v].saydam=true;onceki[v]=foto;if(k.foto===foto)Object.assign(k,{foto:v,z:1,x:0,y:0})}
+ }catch(e){console.warn('arka plan',e);hata={k,metin:ELLE}}
+ clearTimeout(yavas);is=null;ciz1();degis()}
 $('dosya').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)fotoAl(f,hedef)};
 addEventListener('paste',e=>{const f=[...e.clipboardData.files].find(f=>f.type.startsWith('image/'));if(f){e.preventDefault();const b=d.kisiler.findIndex(k=>!k.foto);fotoAl(f,b<0?0:b)}});
 addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>{e.preventDefault();const f=[...e.dataTransfer.files].find(f=>f.type.startsWith('image/'));if(f){const b=d.kisiler.findIndex(k=>!k.foto);fotoAl(f,b<0?0:b)}});
