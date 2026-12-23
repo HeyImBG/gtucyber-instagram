@@ -31,8 +31,8 @@ h2{font-size:15px;font-weight:600;margin:0;letter-spacing:-.01em}
 .sade:hover,.sec button:hover{border-color:var(--mute)}
 #oran{display:flex;height:52px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
 #oran div{padding:7px 9px;font-size:12px;line-height:1.25;white-space:nowrap}
-#renkler{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-#renkler button{background:var(--alan);border:1px solid var(--line);border-radius:10px;padding:8px;display:grid;gap:6px;text-align:left;font-size:13px}
+#renkler{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#renkler button{background:var(--alan);border:1px solid var(--line);border-radius:10px;padding:6px;display:grid;gap:6px;text-align:left;font-size:12px}
 #renkler i{display:block;height:28px;border-radius:5px}
 #renkler button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:-1px}
 #ton{-webkit-appearance:none;appearance:none;width:100%;height:18px;border-radius:9px;margin:0}
@@ -106,12 +106,13 @@ input[type=text],input[type=date],textarea{font-size:16px}
 const $=id=>document.getElementById(id),W=1080,H=1350,K=80,SAG=W-K;
 
 /* ---------- Tasarım kuralları ----------
-   Yazı: tek aile (Geist). Başlık sığan en büyük boyu alır; ön başlık en çok onun %60'ı.
-   Alt başlık 56, gövde 40, en küçük yazı 28. Vurgu yalnız gün, etiket ve kişi satırında.
+   Yazı: tek aile (Geist). Kapak başlığı en çok 136, metin uzarsa iner; ön başlık 48.
+   Alt başlık 42-44, gövde 34, en küçük yazı 28. Boşluk tasarımın parçası: boyları büyütme. Vurgu yalnız gün, etiket ve kişi satırında.
    Renk: zemin + ana sabit; üçüncü renk ana rengin tonuna (264°) göre çemberden türetilir. */
 const UST=248;                // başlıkların ortak üst çizgisi
 const ZEMIN='#101216',ANA='#C8CED9',METIN='#FCFCFD',GOVDE='#C9CDD6',CIZGI='rgba(200,206,217,.30)',ANA_TON=264;
-const RENKLER=[{ad:'Morfo',u:'#5CC8FF',v:'#3D6BFF'},{ad:'Zümrüt',u:'#5CF2B0',v:'#0FB98A'},{ad:'Kor',u:'#FFB03D',v:'#FF5A36'},{ad:'Menekşe',u:'#C49BFF',v:'#7B4DFF'}];
+/* isik: arka plan ışığı. Limon'da ışık nötr mavi kalır, yoksa zemin yeşile kayar. */
+const RENKLER=[{ad:'Limon',u:'#E1F47D',v:'#E1F47D',isik:'74,100,168'},{ad:'Morfo',u:'#5CC8FF',v:'#3D6BFF'},{ad:'Zümrüt',u:'#5CF2B0',v:'#0FB98A'},{ad:'Kor',u:'#FFB03D',v:'#FF5A36'},{ad:'Menekşe',u:'#C49BFF',v:'#7B4DFF'}];
 const TON0=324;               // sürgü 324° → 204°: ana renge 60°'den yakın tonlar kapalı
 const TUR={
  'Atölye':{s2:'Neler öğreneceğiz?',s3:'Eğitmen',s3c:'Eğitmenler',ikon:['M2 6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z','M2 8.5h20','m10 12-2 2 2 2','m14 12 2 2-2 2']},
@@ -121,7 +122,7 @@ const TUR={
  'Buluşma':{s2:'Neler yapacağız?',s3:'Kimler var?',s3c:'Kimler var?',ikon:['M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2','M16 3.128a4 4 0 0 1 0 7.744','M22 21v-2a4 4 0 0 0-3-3.87','M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0z']}
 };
 const SAYFALAR=[['kapak','Kapak'],['konular','Konular'],['kisiler','Eğitmen'],['katilim','Katılım']];
-const ORNEK=()=>({tur:'Atölye',u:'#5CC8FF',v:'#3D6BFF',etiket:'Atölye',
+const ORNEK=()=>({tur:'Atölye',u:'#E1F47D',v:'#E1F47D',etiket:'Atölye',
  on:'Yapay Zeka ile Uygulamalı',baslik:'Web Sitesi Atölyesi',alt:'Siteni yayına almaya hazır mısın?',
  aciklama:'Portfolyonu, projeni veya girişimini internete taşımak için sıfırdan bir web sitesi kuruyoruz.\nTasarım, içerik ve yayınlama, hepsi uygulamalı.',
  tarih:'2026-12-24',saat:'17.15',yer:'İşletme Binası',
@@ -160,12 +161,13 @@ const nokta=document.createElement('canvas');nokta.width=nokta.height=8;
 {const c=nokta.getContext('2d');c.fillStyle='#5b6474';for(const[x,y]of[[2,2],[6,6]]){c.beginPath();c.arc(x,y,1.15,0,7);c.fill()}}
 const logo=new Image();
 const rgb=h=>{const n=parseInt(h.slice(1),16);return[n>>16,n>>8&255,n&255].join()};
+const notr=()=>RENKLER.find(r=>r.u===d.u&&r.v===d.v)?.isik;
 function zemin(c,u){c.fillStyle='#0C0D11';c.fillRect(0,0,W,H);
  const isik=(x,y,rx,ry,renk,a)=>{c.save();c.translate(x,y);c.scale(rx,ry);const g=c.createRadialGradient(0,0,0,0,0,1);for(let i=0;i<=8;i++){const t=i/8;g.addColorStop(t,`rgba(${renk},${a*(1-t)**2*(1+2*t)})`)}c.fillStyle=g;c.fillRect(-1,-1,2,2);c.restore()};
- isik(1040,60,900,820,rgb(d.v),.20);isik(20,1350,760,520,rgb(d.v),.17);return isik}
+ const n=notr();if(n)isik(1040,140,900,820,n,.13);else{isik(1040,60,900,820,rgb(d.v),.20);isik(20,1350,760,520,rgb(d.v),.17)}return isik}
 function ust(c,u){c.drawImage(logo,K-13,70,126,126);
- const t=d.etiket.trim();if(!t)return;const s=40,g=Math.min(eni(t,600,s),520),x=SAG-g;satir(c,t,x,147,600,s,u);kutu(x-60,101,g+60,64,'etiket');
- c.save();c.translate(x-56,112);c.scale(42/24,42/24);c.strokeStyle=u;c.lineWidth=2.4;c.lineCap=c.lineJoin='round';for(const p of TUR[d.tur].ikon)c.stroke(new Path2D(p));c.restore()}
+ const t=d.etiket.trim();if(!t)return;const s=36,g=Math.min(eni(t,600,s),520),x=SAG-g;satir(c,t,x,146,600,s,u);kutu(x-60,101,g+60,64,'etiket');
+ c.save();c.translate(x-52,114);c.scale(39/24,39/24);c.strokeStyle=u;c.lineWidth=2.4;c.lineCap=c.lineJoin='round';for(const p of TUR[d.tur].ikon)c.stroke(new Path2D(p));c.restore()}
 let kutular=[];const kutu=(x,y,en,boy,alan)=>kutular.push({x,y,en,boy,alan});
 const cizgi=(c,y,x=K,en=SAG-K)=>{c.fillStyle=CIZGI;c.fillRect(x,y,en,2)};
 
@@ -174,17 +176,17 @@ const AY='Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kas�
 const tarih=()=>{const[y,a,g]=(d.tarih||'').split('-').map(Number);return g?{g:String(g),a:AY[a-1],h:GUN[new Date(y,a-1,g).getDay()]}:{g:'',a:'',h:''}};
 const CIZ={
 kapak(c,u){
- const en=SAG-K,ust0=UST,son=984,say=[];let plan;
+ const en=SAG-K,ust0=UST,son=1030,say=[];let plan;
  // Hiyerarşi: başlık > gün > alt başlık = ay/saat > açıklama. Metin uzarsa başlık bir basamak iner.
- for(const b of [224,200,176,152,128,104,84]){
-  const t=sigdir(d.baslik,600,en,[b],b>=152?2:b>=104?3:4);
-  const on=d.on.trim()?sigdir(d.on,600,en,[68,56,40].filter(s=>s<b*.6),1):null;
-  const al=d.alt.trim()?sigdir(d.alt,600,en,[56,40],1):null,alL=al&&!al.ok?sigdir(d.alt,600,en,[40],2):al;
-  const pr=d.aciklama.split('\n').filter(x=>x.trim()).map(p=>bol(p,400,40,860));
+ for(const b of [136,120,104,84]){
+  const t=sigdir(d.baslik,600,en,[b],b>=120?2:b>=104?3:4);
+  const on=d.on.trim()?sigdir(d.on,600,en,[48,40],1):null;
+  const al=d.alt.trim()?sigdir(d.alt,600,en,[42,36],1):null,alL=al&&!al.ok?sigdir(d.alt,600,en,[40],2):al;
+  const pr=d.aciklama.split('\n').filter(x=>x.trim()).map(p=>bol(p,400,34,740));
   const boy=(on?on.s*.72*on.l.length+40:0)+b*.72+(t.l.length-1)*b*.98+(alL?b*.2+42+alL.l.length*alL.s*1.12:0)+(pr.length?36+pr.reduce((n,l)=>n+l.length*52,0)+(pr.length-1)*20:0);
   plan={b,t,on,al:alL,pr,ok:t.ok&&(!on||on.ok)&&(!alL||alL.ok)&&ust0+boy<=son+8};if(plan.ok)break}
  const{b,t,on,al,pr}=plan;let y=ust0;
- if(on){y+=on.s*.72;const g=Math.max(...on.l.map(l=>eni(l,600,on.s)));for(const l of on.l)satir(c,l,K-on.s*.02,y,600,on.s,gumus(c,K,y-on.s*.7,g,on.s));kutu(K,ust0,en,y-ust0,'on');y+=40}
+ if(on){y+=on.s*.72;const g=Math.max(...on.l.map(l=>eni(l,600,on.s)));for(const l of on.l)satir(c,l,K-on.s*.02,y,600,on.s,gumus(c,K,y-on.s*.7,g,on.s));kutu(K,ust0,en,y-ust0,'on');y+=30}
  const by=y;y+=b*.72;const g=Math.max(...t.l.map(l=>eni(l,600,b))),gr=gumus(c,K,by,g,t.l.length*b);
  // Son satırın sonundaki ince nokta dokusu (CTF 101 imzası)
  const kat=document.createElement('canvas');kat.width=W;kat.height=H;const k=kat.getContext('2d');
@@ -192,19 +194,19 @@ kapak(c,u){
  const sy=y+(t.l.length-1)*b*.98,sg=eni(t.l.at(-1),600,b),dk=document.createElement('canvas');dk.width=W;dk.height=H;const q=dk.getContext('2d');
  q.fillStyle=q.createPattern(nokta,'repeat');q.fillRect(K,sy-b*.8,sg+10,b*1.1);q.globalCompositeOperation='destination-in';const m=q.createLinearGradient(K+sg*.45,0,K+sg,0);m.addColorStop(0,'rgba(0,0,0,0)');m.addColorStop(1,'rgba(0,0,0,.45)');q.fillStyle=m;q.fillRect(0,0,W,H);
  k.globalCompositeOperation='source-atop';k.drawImage(dk,0,0);c.drawImage(kat,0,0);y=sy;kutu(K,by,en,y-by+b*.2,'baslik');
- if(al){y+=b*.2+42;const a0=y;y+=al.s*.72;al.l.forEach((l,i)=>satir(c,l,K-1,y+i*al.s*1.12,600,al.s,METIN));y+=(al.l.length-1)*al.s*1.12;kutu(K,a0-10,en,y-a0+24,'alt')}else y+=b*.2;
- if(pr.length){y+=36;const a0=y;pr.forEach((p,i)=>{if(i)y+=20;for(const l of p){y+=52;satir(c,l,K,y-14,400,40,GOVDE)}});kutu(K,a0,en,y-a0,'aciklama')}
+ if(al){y+=b*.2+60;const a0=y;y+=al.s*.72;al.l.forEach((l,i)=>satir(c,l,K-1,y+i*al.s*1.12,600,al.s,METIN));y+=(al.l.length-1)*al.s*1.12;kutu(K,a0-10,en,y-a0+24,'alt')}else y+=b*.2;
+ if(pr.length){y+=30;const a0=y;pr.forEach((p,i)=>{if(i)y+=20;for(const l of p){y+=48;satir(c,l,K,y-12,400,34,GOVDE)}});kutu(K,a0,en,y-a0,'aciklama')}
  // Tarih bloğu
- cizgi(c,1036);const T=tarih(),gs=Math.min(b,168),tb=1224;
- if(T.g){{const gg=c.createLinearGradient(K,tb,K+eni(T.g,600,gs),tb-gs*.72);gg.addColorStop(0,d.v);gg.addColorStop(1,u);satir(c,T.g,K-gs*.035,tb,600,gs,gg)}const ax=K+eni(T.g,600,gs)+26;satir(c,T.a,ax,1158,600,56,METIN);satir(c,T.h,ax,1222,400,40,GOVDE);kutu(K,1060,440,180,'tarih')}
- const x2=592;rakam(c,d.saat,x2,1158,600,56,METIN);kutu(x2,1100,400,70,'saat');
- const yr=sigdir(d.yer,400,SAG-x2,[40,28],1);satir(c,yr.l[0]||'',x2,1222,400,yr.s,GOVDE);kutu(x2,1180,400,60,'yer');
+ cizgi(c,1080);const T=tarih(),gs=124,tb=1224;
+ if(T.g){{const gg=c.createLinearGradient(K,tb,K+eni(T.g,600,gs),tb-gs*.72);gg.addColorStop(0,d.v);gg.addColorStop(1,u);satir(c,T.g,K-gs*.035,tb,600,gs,gg)}const ax=K+eni(T.g,600,gs)+26;satir(c,T.a,ax,1169,600,44,METIN);satir(c,T.h,ax,1223,400,34,GOVDE);kutu(K,1060,440,180,'tarih')}
+ const x2=540;rakam(c,d.saat,x2,1169,600,44,METIN);kutu(x2,1100,400,70,'saat');
+ const yr=sigdir(d.yer,400,SAG-x2,[34,28],1);satir(c,yr.l[0]||'',x2,1223,400,yr.s,GOVDE);kutu(x2,1180,400,60,'yer');
  return plan.ok&&yr.ok&&eni(d.saat,600,56)<=SAG-x2},
 liste(c,bas,satirlar,ba,al){
- const en=SAG-K,t=sigdir(bas,600,en,[112,80,56],2);let y=UST+t.s*.72;const y0=UST;
+ const en=SAG-K,t=sigdir(bas,600,en,[92,72,56],2);let y=UST+t.s*.72;const y0=UST;
  const g=Math.max(...t.l.map(l=>eni(l,600,t.s)));t.l.forEach((l,i)=>satir(c,l,K-t.s*.03,y+i*t.s*1.0,600,t.s,gumus(c,K,y0,g,t.s*t.l.length)));y+=(t.l.length-1)*t.s;kutu(K,y0,en,y-y0+20,ba);
  const ust0=y+72,alt=1254,rs=satirlar.map((r,i)=>[r,i]).filter(([r])=>r[0].trim()||r[1].trim());if(!rs.length)return t.ok;let p,ok=false;
- for(const[a,b2]of[[56,40],[40,28]]){p=rs.map(([r])=>({a,b:b2,A:r[0].trim()?bol(r[0],600,a,en):[],B:r[1].trim()?bol(r[1],400,b2,en):[]}));
+ for(const[a,b2]of[[44,34],[36,28]]){p=rs.map(([r])=>({a,b:b2,A:r[0].trim()?bol(r[0],600,a,en):[],B:r[1].trim()?bol(r[1],400,b2,en):[]}));
   p.forEach(r=>r.boy=(r.A.length?a*.72+(r.A.length-1)*a*1.1:0)+(r.B.length?(r.A.length?b2*.62:0)+b2*.72+(r.B.length-1)*b2*1.3:0));
   if(p.reduce((n,r)=>n+r.boy+46,0)<=alt-ust0){ok=true;break}}
  const top=p.reduce((n,r)=>n+r.boy,0),pay=Math.min(92,Math.max(30,(alt-ust0-top)/p.length));let q=ust0;cizgi(c,q);
@@ -215,16 +217,16 @@ liste(c,bas,satirlar,ba,al){
 konular(c){return CIZ.liste(c,d.s2,d.konular,'s2','konular')},
 katilim(c){return CIZ.liste(c,d.s4,d.katilim,'s4','katilim')},
 kisiler(c,u,isik){
- const n=d.kisiler.length,tek=n===1,t=sigdir(d.s3,600,SAG-K,[112,80,56],1),y=(tek?286:UST)+t.s*.72,g=eni(t.l[0],600,t.s),x=tek?(W-g)/2:K-t.s*.03;let ok=t.ok;
+ const n=d.kisiler.length,tek=n===1,t=sigdir(d.s3,600,SAG-K,[92,72,56],1),y=(tek?286:UST)+t.s*.72,g=eni(t.l[0],600,t.s),x=tek?(W-g)/2:K-t.s*.03;let ok=t.ok;
  satir(c,t.l[0],x,y,600,t.s,gumus(c,x,y-t.s*.7,g,t.s));kutu(K,y-t.s,SAG-K,t.s*1.3,'s3');
  d.kisiler.forEach((k,i)=>{const bw=tek?660:440,bh=tek?640:600,bx=tek?(W-bw)/2:K+i*480,by=tek?410:470,cx=bx+bw/2;
-  const r=resimler[k.foto],cut=!r||r.saydam;if(cut)isik(cx,by+bh*.45,bw*.62,bh*.62,rgb(d.v),.30);
+  const r=resimler[k.foto],cut=!r||r.saydam;if(cut)isik(cx,by+bh*.45,bw*.62,bh*.62,notr()||rgb(d.v),.30);
   const f=document.createElement('canvas');f.width=bw;f.height=bh;const q=f.getContext('2d');
   if(r){const[sx,sy,sw,sh]=r.kutu,o=(cut?Math.min(bw/sw,bh/sh):Math.max(bw/sw,bh/sh))*k.z,w=sw*o,h=sh*o;q.imageSmoothingQuality='high';q.drawImage(r.im,sx,sy,sw,sh,(bw-w)/2+k.x,(cut?bh-h:(bh-h)/2)+k.y,w,h)}
   else{q.fillStyle='#2a2f3a';q.beginPath();q.arc(bw/2,bh*.36,bw*.17,0,7);q.fill();q.beginPath();q.ellipse(bw/2,bh*1.02,bw*.4,bh*.38,0,0,7);q.fill()}
   if(cut){q.globalCompositeOperation='destination-in';let m=q.createLinearGradient(0,bh*.72,0,bh);m.addColorStop(0,'#000');m.addColorStop(1,'transparent');q.fillStyle=m;q.fillRect(0,0,bw,bh);m=q.createLinearGradient(0,0,bw,0);m.addColorStop(0,'transparent');m.addColorStop(.1,'#000');m.addColorStop(.9,'#000');m.addColorStop(1,'transparent');q.fillStyle=m;q.fillRect(0,0,bw,bh)}
   c.save();if(!cut){c.beginPath();c.roundRect(bx,by,bw,bh,28);c.clip()}c.drawImage(f,bx,by);c.restore();kutu(bx,by,bw,bh,'foto-'+i);
-  const a=sigdir(k.ad,600,tek?SAG-K:bw,[56,40,28],1),b=sigdir(k.alt,500,tek?SAG-K:bw,[40,28],1),X=(s,w,z)=>tek?(W-eni(s,w,z))/2:bx;ok=ok&&a.ok&&b.ok;
+  const ey=tek?SAG-K:bw,ortak=(z,w,b)=>[Math.min(...d.kisiler.map(k=>sigdir(k[z],w,ey,b,1).s))],a=sigdir(k.ad,600,ey,ortak('ad',600,[46,40,34,28]),1),b=sigdir(k.alt,500,ey,ortak('alt',500,[34,28]),1),X=(s,w,z)=>tek?(W-eni(s,w,z))/2:bx;ok=ok&&a.ok&&b.ok;
   satir(c,a.l[0],X(a.l[0],600,a.s),1158,600,a.s,METIN);satir(c,b.l[0],X(b.l[0],500,b.s),1216,500,b.s,u);kutu(bx,1100,bw,70,'ad-'+i);kutu(bx,1176,bw,60,'kalt-'+i)});
  return ok}
 };
