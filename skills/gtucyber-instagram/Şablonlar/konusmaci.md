@@ -10,11 +10,11 @@
 
 ## Yerleşim ve kare sırası
 
-1. Kapak. Portreyi üst bölüme yerleştir. Altına en büyük metin olarak adı, ardından görev ve kurumu, sonra konuşma başlığını yaz.
-2. İkinci kare gerekiyorsa konuşma başlığını, kısa özeti ve katılım bilgilerini göster. Tek kare kullanılıyorsa katılım bilgilerini açıklamaya ekle.
-3. Birden fazla konuşmacı tanıtılıyorsa kişi başına bir kare kullan ve etkinlik bilgilerini son karede topla.
+1. `kapak`. Konuşma başlığı iki satır, etkinlik adı `ust` alanında, konuşmacının adı `kisi` alanında. Görev ve kurumu `metin` alanına yaz.
+2. Konuşmanın içeriği anlatılacaksa `liste` karesi ekle.
+3. Birden fazla konuşmacıda kişi başına bir `kapak` kullan.
 
-Portreyi gözler rahatça görülecek ve başın üstünde boşluk kalacak biçimde kırp. Telefon önizlemesinde uzun ad ve kurumların okunabildiğini kontrol et. Portreyi, adı, görevi ve konuşma başlığını konuşmacının onayladığı bilgilerle karşılaştır.
+Portre omuzları da göstermeli; arka planı silinmiş PNG kullan. Telefon önizlemesinde uzun ad ve kurumların okunabildiğini kontrol et. Portreyi, adı, görevi ve konuşma başlığını konuşmacının onayladığı bilgilerle karşılaştır.
 
 ## Gönderi açıklaması
 

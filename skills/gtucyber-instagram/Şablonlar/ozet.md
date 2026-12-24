@@ -9,7 +9,9 @@
 
 ## Yerleşim ve kare sırası
 
-1. Kapak. Etkinliği tek bakışta anlatan bir kare seç. Kısa başlık kullanacaksan üst şeride yerleştir.
+Bütün kareler `foto` türündedir.
+
+1. Kapak. Etkinliği tek bakışta anlatan bir kare seç. Kısa başlık yalnızca bu karede olsun.
 2. İç kareler. Ortamı gösteren geniş açıyla başla. Bir etkileşime, ardından yapılan işe ait bir ayrıntıya geç. Çok benzer çekimleri ele. Yeterli fotoğraf yoksa akışı kısalt.
 3. Kapanış. Varsa grup fotoğrafı veya ortaya çıkan çalışma ile bitir. Teşekkürü açıklamaya yaz.
 

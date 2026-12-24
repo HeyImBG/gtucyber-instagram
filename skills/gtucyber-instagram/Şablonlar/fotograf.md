@@ -9,9 +9,9 @@
 
 ## Yerleşim
 
-Tek güçlü kare kullan. Ana konuyu boşluk ve bakış yönüne göre konumlandır. Fotoğraf kendi başına anlaşılıyorsa başlığı açıklamaya taşı. Görselde metin gerekiyorsa sakin bir alana yerleştir. Fotoğraf kalabalıksa metni alttaki ayrı bölüme al.
+`foto` karesi kullan. Tek güçlü kare seç ve ana konuyu `odak` ile konumlandır. Fotoğraf kendi başına anlaşılıyorsa başlığı açıklamaya taşı. Başlık altta, koyulaşan alanda durur; yüzler oraya geliyorsa `odak` değerini değiştir.
 
-Grup fotoğrafında iki kenardaki kişileri kontrol et. Kırpma bir kişiyi dışarıda bırakıyorsa tüm grubu sığdır. Işık farklarını düzeltirken sahnedeki sunumu ve yüzleri okunur tut.
+Grup fotoğrafında iki kenardaki kişileri kontrol et. Kırpma bir kişiyi dışarıda bırakıyorsa `sigdir` kullan. Işık farklarını düzeltirken sahnedeki sunumu ve yüzleri okunur tut.
 
 ## Gönderi açıklaması
 

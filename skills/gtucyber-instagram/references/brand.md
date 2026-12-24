@@ -1,42 +1,71 @@
 # GTÜ Cyber · Instagram marka kimliği
 
-Durum: TASLAK
+Durum: ONAYLI
 
-- Revizyon ve tarih: [sürüm, YYYY-AA-GG]
-- Onaylayan ve onay tarihi: [ekip veya rol, YYYY-AA-GG]
+- Revizyon ve tarih: 1.0, 2026-12-24
+- Onaylayan ve onay tarihi: Kulüp başkanı, 2026-12-24
 - Kapsam: GTÜ Cyber Instagram fotoğrafları, duyuruları ve kaydırmalı gönderileri.
+- Kaynak: Web Sitesi Atölyesi gönderisi (V10, iki kare) ve GTUCYBER Logo Paketi v1.0.
 
-Bu dosya marka kararlarının ortak kaynağıdır. Köşeli parantezler doldurulacak alanları gösterir. İsteğe bağlı bir öğe kullanılacaksa koşulunu yaz. Kullanılmayacaksa `KAPALI` yaz ve öğeyi atla. Boş alan kararsızdır. Ajanlar boş alanlardan marka kuralı çıkarmaz. Zorunlu alanlar tamamlanıp onay kayda geçtiğinde durum satırını `Durum: ONAYLI` olarak güncelle. Taslakta onaylanmamış marka öğelerini kullanma.
+Onaylı kaynak kapak ve liste karelerini gösterir. Fotoğraflı karenin yerleşimi aynı dilden uyarlanmıştır. Aşağıdaki değerler `scripts/gonderi.py` içinde uygulanır. Bir gönderi için verilen tercih bu dosyayı değiştirmez.
+
+## Renk
+
+| Kullanım | Değer |
+| --- | --- |
+| Zemin | Lacivert, yukarıdan aşağıya `#101623` → `#0B101B`, ince gren |
+| Ana metin | `#F6F8FA` |
+| Gövde ve ikincil metin | `#D6D8DC` |
+| Vurgu | Açık mavi, soldan sağa `#89B9F0` → `#9FC5F2` |
+
+Vurgu mavisi başlığın ikinci satırında, üst satırda, etikette, kişi etiketinde, saatlerde ve gün sayısında kullanılır. Başka renk ekleme.
+
+Zeminin sağında ince çizgilerden oluşan mavi dalga vardır (`assets/zemin.jpg`). Dalgayı yeniden çizme, çevirme veya renklendirme. Metin dalganın parlak bölümüne gelmez.
+
+## Yazı
+
+Tek aile: Geist. Başlık ve adlar 600, diğer metinler 400 kalınlıkta. 1080 × 1350 tuvalde:
+
+| Öğe | Boyut | Harf aralığı |
+| --- | --- | --- |
+| Başlık, birinci satır beyaz | en çok 196 | -%3,5 |
+| Başlık, ikinci satır mavi | en çok 172 | -%3,5 |
+| Gün sayısı | 152 | -%2 |
+| Ay ve saat | 54 | -%3 |
+| Liste başlığı | 51, sık listede 44 | -%3,5 |
+| Kişi adı | 45 | -%3 |
+| Üst satır | 43 | -%1 |
+| Gövde, etiket, yer | 36, satır aralığı 48 | -%2 |
+
+Başlık en çok iki satırdır. Her kelimeyi büyük harfle yazma; başlıktaki doğal yazımı koru. Sığmayan metni küçültmek yerine kısalt.
+
+## Yerleşim
+
+- Tuval 1080 × 1350. Sol ve sağ boşluk 80, logo üstten 72, son satır tabanı 1261.
+- Logo sol üstte, 92 genişlikte. Sağ üstte gönderi türü ve çizgi simge.
+- Metin sola hizalı. Öğeler arasında geniş boşluk bırak. Kutu, çerçeve, ayırıcı çizgi, rozet ve parlama ekleme.
+- Kapak: üst satır, iki satırlık başlık, kısa açıklama, kişi, en altta tarih solda, saat ve yer sağda. Kişi sağda, dalganın önünde durur.
+- İç kare: iki satırlık başlık ve altında en çok üç açıklamalı veya altı kısa madde.
+- Kapanış karesi: KAPALI
 
 ## Fotoğraf düzenleme
 
-- Temel düzenleme: [beyaz dengesi, pozlama, kontrast, doygunluk, varsa hazır ayar ve ayar aralıkları]
-- Kırpma: [öncelikli kadraj ve kesilmemesi gereken kişi veya ayrıntılar]
-- Rötuş ve efektler: [izinli müdahaleler, sınırlar veya KAPALI]
+- Kapaktaki kişi: arka planı silinmiş, siyah beyaz, hafif soğuk ton. Zeminle aynı gren. Kıyafet aşağı doğru koyulaşıp zemine karışır.
+- Etkinlik fotoğrafı: doğal renk, tam kare. Yalnızca logo ve başlığın arkası lacivertle koyulaşır.
+- Kırpma: yüzleri ve grubun iki ucunu kesme. Grup sığmıyorsa fotoğrafı sığdır.
+- Rötuş: yalnızca ışık, beyaz dengesi, ufuk ve kırmızı göz. Yüzü, bedeni veya ifadeyi yapay zekâyla değiştirme ya da yeniden üretme.
 
-Orijinali sakla. Aynı etkinlik serisinde temel düzenlemeyi tutarlı uygula. Fotoğraftaki kişileri ve olayın içeriğini koru. Kareler arası düzeltmeleri çekim koşuluna göre ayarla.
+## Logo
 
-## Renk, tipografi ve yerleşim
-
-- Renkler: [HEX ve kullanım yeri: zemin, metin, vurgu]
-- Yazı: [başlık ve yardımcı metin için aile, ağırlık, boyut ve satır aralığı. Gerekirse onaylı yedek]
-- Tuval ve hizalama: [en × boy, güvenli kenar boşlukları, metin ve logo hizası]
-- Tekli gönderi ve kaydırmalı gönderi kapağı: [fotoğraf, başlık ve varsa etkinlik bilgilerinin yerleşimi]
-- Kaydırmalı gönderi iç kareleri ve son kare: [kare sırası, öğelerin yerleşimi ve varsa kapanış öğesi]
-
-Onaylı ölçüleri ve hizalamayı tüm karelerde uygula. Metni telefon boyutunda kontrol et. Metin ve logo izin verilen yerleşimde yüzleri ve etkinliğin önemli ayrıntılarını kapatmasın.
-
-## Logo ve diğer dosyalar
-
-- Logo: [dosya yolu, açık ve koyu zemin varyantları, konum, boyut, çevresindeki boşluk veya KAPALI]
-- Diğer öğeler: [yazı tipi, şablon, doku veya hazır ayar yolları ve kullanım koşulları veya KAPALI]
-
-Dosya yollarını beceri köküne (`skills/gtucyber-instagram/`) göre yaz. Her dosyanın erişilebilirliğini kontrol et. Zorunlu bir dosya eksikse eksikliği bildir ve onaylı bir dosya iste.
+- Karede `assets/logo.png` (tek renk beyaz) kullanılır. Yalnızca oranını koruyarak boyutlandır. Yeniden çizme, renklendirme, eğme, gölge verme.
+- Logo yazısı özel çizimdir. Başka metinde bu harfleri taklit etme.
+- Açık zemin ve baskı için logo paketindeki uygun sürümü kulüpten iste.
 
 ## Gönderi metni
 
-- Görsel üstü metin: [dil, başlık biçimi, uzunluk, gösterilecek etkinlik bilgileri veya KAPALI]
-- Açıklama: [kurum adının yazımı, dil, hitap, ton ve metin sırası]
-- İsteğe bağlı öğeler: [etiketlenecek hesaplar, kredi, hashtag, emoji ve çağrı. Kullanım koşullarını yaz veya her öğeyi KAPALI olarak işaretle]
+- Görsel üstü metin: Türkçe, kısa ve somut. Yalnızca verilen etkinlik bilgileri. Emoji KAPALI.
+- Tarih `24 Aralık Perşembe`, saat `17.15 – 19.15` biçiminde.
+- Açıklama: Türkçe, "sen" diliyle, sade. Kurum adı metinde GTÜ Cyber, logoda GTUCYBER.
+- Hashtag, etiket ve kredi: yalnızca üye verirse.
 
 Etkinlik adı, tarih, yer ve kişi adlarını verilen bilgilerle doğrula. Belirsiz bilgiyi işaretle.

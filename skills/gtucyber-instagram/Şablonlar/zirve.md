@@ -6,16 +6,16 @@
 
 - [Zirvenin tam adı] · [konu veya katılım gerekçesi] · [hedef kitle]
 - [Tarih ve saat aralığı] · [kampüs, bina ve salon veya çevrimiçi erişim]
-- [Kayıt adımı ve bağlantısı] · [varsa son kayıt tarihi] · [onaylı yatay fotoğraf]
+- [Kayıt adımı ve bağlantısı] · [varsa son kayıt tarihi]
 - Program varsa her oturum için [gün] · [başlangıç saati] · [oturum adı] · [varsa konuşmacı ve salon]
 
 ## Yerleşim ve kare sırası
 
-1. Kapak. Zirve adını en büyük metin olarak üste yerleştir. Ortaya geniş fotoğraf, alta tarih, yer ve kayıt adımı koy.
-2. Program. Günleri ve oturumları kronolojik sırada ver. Saatleri bir sütunda, oturum adlarını yanında hizala. Yoğun günleri birden fazla kareye böl.
-3. Son kare. Tarihi, yeri ve kayıt adımını bir araya getir. Tek karelik duyuruda bu bilgileri kapakta tut.
+1. `kapak`. Zirve adı iki satır, altta tarih, saat ve yer. Kişi fotoğrafı gerekmez.
+2. `liste`. Her gün için saatli program. Yoğun günleri birden fazla kareye böl.
+3. İstenirse konuşmacı başına bir `kapak`. Kayıt bağlantısını açıklamaya ekle.
 
-Yatay kırpmada fotoğrafın ana ögesini ve belirgin yüzleri koru. Telefon önizlemesinde yan yana duran saat ve oturum başlıklarının eşleştiğini kontrol et. Kayıt adımını kontrol et. Deneyemediysen bildir.
+Telefon önizlemesinde yan yana duran saat ve oturum başlıklarının eşleştiğini kontrol et. Kayıt adımını kontrol et. Deneyemediysen bildir.
 
 ## Gönderi açıklaması
 

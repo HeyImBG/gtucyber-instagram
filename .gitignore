@@ -17,6 +17,9 @@
 *.mov
 *.psd
 *.zip
+# Marka dosyaları ve üyelerin indirdiği paket
+!/skills/gtucyber-instagram/assets/*
+!/paket/gtucyber-instagram.zip
 .DS_Store
 __pycache__/
 .venv/

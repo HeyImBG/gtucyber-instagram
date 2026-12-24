@@ -1,25 +1,32 @@
 # GTÜ Cyber · Instagram
 
-Fotoğrafları ekle, ne istediğini yaz ve aynı sohbette düzenlemeleri iste. Tek talimat dosyası marka rehberini ve altı şablonu içerir.
+Etkinlik bilgilerini yaz, onaylı GTUCYBER tasarımıyla hazır kareleri al, aynı sohbette düzelt. Yazı, logo ve zemin beceri paketinden gelir; yapay zekâ bunları yeniden çizmez.
 
-**[AJAN.md dosyasını aç](https://raw.githubusercontent.com/HeyImBG/gtucyber-instagram/main/AJAN.md) · [Şablonlar](skills/gtucyber-instagram/Şablonlar/) · [Marka kimliği](skills/gtucyber-instagram/references/brand.md)**
+**[Gemini paketini indir](https://github.com/HeyImBG/gtucyber-instagram/raw/main/paket/gtucyber-instagram.zip) · [Şablonlar](skills/gtucyber-instagram/Şablonlar/) · [Marka kimliği](skills/gtucyber-instagram/references/brand.md) · [AJAN.md](AJAN.md)**
 
-## Tek sohbette başla
+## Gemini'de kullan
 
-Fotoğraflarını ekle. Şu mesajı kopyalayıp etkinliğine göre değiştir.
+Bir kez kur:
+
+1. `gtucyber-instagram.zip` dosyasını indir. ZIP'i açma.
+2. Bilgisayarda Gemini'ı aç. Sol menüden **Diğer → Özelleştir → Beceriler** sayfasına gir, **Oluştur → Beceri yükle** seç. ZIP'i pencereye sürükle ve **Devam** ile bitir.
+3. Beceri açık olsun. Aynı hesapla telefondaki Gemini uygulamasında da görünür.
+
+Sonra fotoğrafını ekle ve isteğini yaz. Beceri kendiliğinden seçilmezse `/` yazıp `gtucyber-instagram` seç.
 
 ```text
-https://raw.githubusercontent.com/HeyImBG/gtucyber-instagram/main/AJAN.md
-Bu talimatları uygula. Ekteki fotoğraflardan atölyemiz için üç karelik
-bir etkinlik özeti hazırla. Grup fotoğrafı sonda olsun. Görselleri,
-açıklamayı ve alternatif metinleri bu sohbette ver.
+Web Sitesi Atölyesi için iki karelik duyuru hazırla. 24 Aralık Perşembe,
+17.15 – 19.15, İşletme Binası. Eğitmen: Ad Soyad, fotoğrafı ekte.
+Konular: tasarım, içerik, yayına hazırlık.
 ```
 
-Ajan bağlantıyı açamıyorsa [AJAN.md](AJAN.md) dosyasını aynı sohbete ekle veya metni yapıştır. Depoyu zaten açtıysan doğrudan isteğini yazabilirsin. Ajan elindeki araçları kendisi belirler.
+Kapaktaki kişinin arka planını Gemini kaldırır; yüz orijinal fotoğraftan gelir. Olmazsa **arka planı silinmiş PNG** ekle: iPhone'da fotoğraftaki kişiye basılı tutup paylaşman yeterli. Fotoğraf yoksa kapak kişisiz hazırlanır.
 
-Düzeltme için aynı sohbette “İlk iki fotoğrafın yerini değiştir, açıklamayı kısalt” yazman yeterli. Ajan görsel düzenleyemiyorsa her kare için uygulama planı verir. Son kontrol ve Instagram'da paylaşım sende.
+Düzeltme için aynı sohbette “Saati 18.00 yap, açıklamayı kısalt” yazman yeterli. **Paylaşmak için ZIP dosyasını indir.** Görselin üzerindeki İndir düğmesi küçük önizlemeyi kaydeder; 1080 × 1350 kareler ZIP içindedir. ZIP gelmediyse “kareleri ZIP olarak ver” yaz. Son kontrol ve Instagram'da paylaşım sende. Google, becerileri 18 yaş ve üzeri hesaplara açıyor. Tasarım güncellendiğinde listedeki eski beceriyi kaldırıp yeni ZIP'i yükle.
 
-Marka rehberi **TASLAK** durumundayken de fotoğraf düzenlenebilir. Bu dönemde ajan doğal renklerle çalışır ve teslimi taslak olarak işaretler. Şablonların gri tonları yalnızca yerleşimi gösterir.
+## Diğer ajanlar
+
+Depoyu açabilen ajanlar (Claude Code, Codex, Gemini CLI) [AJAN.md](AJAN.md) dosyasını kendileri okur. Yalnızca AJAN.md verilen bir sohbet kareleri üretemez; metinleri ve kare içeriğini hazırlar.
 
 **Bu depo herkese açık.** Etkinlik fotoğraflarını, katılımcı bilgilerini, özel bağlantıları ve üretilen gönderileri GitHub'a yükleme. Sohbet uygulamasına da yalnızca orada işlemeye iznin olan görselleri ver.
 
@@ -37,28 +44,24 @@ Başlığa tıklayıp ilgili bilgi formunu kullan. Görsele tıklayıp düzenlen
 
 ```mermaid
 flowchart TD
-    A["Tek sohbet · Fotoğraflar ve etkinlik bilgileri"] --> B["AJAN.md · Ortak talimatlar"]
-    B --> C["Şablonu seç ve marka rehberini oku"]
-    C --> D{"Görsel düzenleme aracı var mı?"}
-    D -->|Hayır| P["Karelere göre uygulama planı ve metinler"]
-    D -->|Evet| E{"Marka ve gerekli öğeler onaylı mı?"}
-    E -->|Hayır| F["Doğal düzenleme · Taslak"]
-    E -->|Evet| G["Onaylı renk, yazı, kadraj ve logo kuralları"]
-    F --> H["Görseller, açıklama ve alternatif metinler"]
-    G --> H
-    H --> I{"Marka, izin, içerik ve dosya kontrolleri geçti mi?"}
-    I -->|Hayır| J["TASLAK · Eksikleri bildir"]
-    I -->|Evet| K["PAYLAŞIMA HAZIR · Üyeye teslim"]
-    J -->|Eksikler tamamlandı| C
-    K -->|Aynı sohbette düzeltme| C
+    A["Tek sohbet · Etkinlik bilgileri ve fotoğraf"] --> B["Beceri şablonu seçer, eksikleri sorar"]
+    B --> C["is.json · Karelerin içeriği"]
+    C --> D["gonderi.py · Onaylı yazı, logo, zemin ve yerleşim"]
+    D -->|HATA: sığmayan veya eksik alan| C
+    D --> E["Kareler, açıklama ve alternatif metinler"]
+    E --> F{"İzin, içerik ve görsel kontrolleri geçti mi?"}
+    F -->|Hayır| G["TASLAK · Eksikleri bildir"]
+    F -->|Evet| H["PAYLAŞIMA HAZIR · Üyeye teslim"]
+    G --> C
+    H -->|Aynı sohbette düzeltme| C
 ```
 
 ## Marka ve şablon bakımı
 
-1. [brand.md](skills/gtucyber-instagram/references/brand.md) içinde kulübün kararlarını yaz. Kullanılmayan öğelere `KAPALI` yaz. Herkese dağıtma hakkınız olan dosyaları beceri altında `assets/` klasörüne koy. Diğer dosyaları yerel olarak sağla.
-2. Ekip onayından sonra revizyon, onaylayan rol ve tarihi gir. Durum satırını `Durum: ONAYLI` yap. Yeni kararlar beklerken tekrar `TASLAK` kullan.
+1. Tasarım kararı değişirse [brand.md](skills/gtucyber-instagram/references/brand.md) ile [gonderi.py](skills/gtucyber-instagram/scripts/gonderi.py) dosyasını birlikte güncelle. Zemin, logo ve yazı tipi beceri altındaki `assets/` klasöründedir.
+2. Ekip onayından sonra revizyonu, onaylayan rolü ve tarihi gir. Yeni kararlar beklerken durum satırını `Durum: TASLAK` yap.
 3. Yeni şablon için aynı adlı bir Markdown ve SVG çifti ekle. [SKILL.md](skills/gtucyber-instagram/SKILL.md) başındaki seçim tablosunu ve galeriyi güncelle. SVG içindeki `photo` grubunu ve adlandırılmış metinleri bir kopyada değiştir.
-4. Depo kökünde `python3 scripts/bundle.py` çalıştır ve iki dosyayı birlikte kaydet. `SKILL.md` beceri araçlarının tanıdığı dosya adıdır. `AJAN.md` ile içeriği birebir aynıdır. Eşleşmeyi `python3 scripts/bundle.py --check` ile doğrula.
+4. Depo kökünde `python3 scripts/bundle.py` çalıştır; `SKILL.md`, `AJAN.md` ve `paket/gtucyber-instagram.zip` yenilenir. Üçünü birlikte kaydet. `SKILL.md` beceri araçlarının tanıdığı dosya adıdır. `AJAN.md` ile içeriği birebir aynıdır. Eşleşmeyi `python3 scripts/bundle.py --check` ile doğrula.
 
 ## İsteğe bağlı yerel denetim
 
